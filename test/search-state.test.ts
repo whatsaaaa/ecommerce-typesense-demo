@@ -9,7 +9,7 @@ import {
   resultLine,
   toggled,
 } from '../shared/format.ts'
-import { maxPage, parseState, toQuery } from '../shared/search.ts'
+import { applyPatch, maxPage, parseState, toQuery } from '../shared/search.ts'
 
 test('a link with a query, filters, a sort and a page gives that state', () => {
   const state = parseState({
@@ -113,4 +113,25 @@ test('a facet value is added, then taken out', () => {
 test('the filter count adds every chosen value and switch', () => {
   const state = parseState({ category: ['Laptops', 'Cameras'], rating: '4', in_stock: '1' })
   assert.equal(activeFilterCount(state), 4)
+})
+
+test('typing a query moves an unchosen sort to best match, and clearing it moves it back', () => {
+  const typed = applyPatch(parseState({}), { q: 'wireless headphones' })
+  assert.equal(typed.sort, 'relevance')
+  assert.deepEqual(toQuery(typed), { q: 'wireless headphones' })
+  const cleared = applyPatch(typed, { q: '' })
+  assert.equal(cleared.sort, 'popular')
+  assert.deepEqual(toQuery(cleared), {})
+})
+
+test('a sort the person chose stays when the query changes', () => {
+  const chosen = parseState({ q: 'sofa', sort: 'price-asc' })
+  assert.equal(applyPatch(chosen, { q: 'armchair' }).sort, 'price-asc')
+  assert.equal(applyPatch(parseState({ sort: 'rating' }), { q: 'sofa' }).sort, 'rating')
+})
+
+test('a change other than the page goes back to the first page', () => {
+  const third = parseState({ q: 'sofa', page: '3' })
+  assert.equal(applyPatch(third, { in_stock: true }).page, 1)
+  assert.equal(applyPatch(third, { page: 4 }).page, 4)
 })

@@ -1,4 +1,10 @@
-import { parseState, toQuery, type ProductsResult, type SearchState } from '#shared/search'
+import {
+  applyPatch,
+  parseState,
+  toQuery,
+  type ProductsResult,
+  type SearchState,
+} from '#shared/search'
 
 /** What the page shows when the route did not answer. */
 export interface Failure {
@@ -25,13 +31,9 @@ export async function useProductSearch() {
     return { message: error.value.statusMessage || 'The search failed.' }
   })
 
-  /**
-   * Changes the state. Anything but a page change goes back to the first page. Typing replaces the
-   * history entry, so Back does not step through every letter.
-   */
+  /** Changes the state. Typing replaces the history entry, so Back does not step through every letter. */
   async function update(patch: Partial<SearchState>, { replace = false } = {}) {
-    const next: SearchState = { ...state.value, page: 1, ...patch }
-    const query = toQuery(parseState(toQuery(next)))
+    const query = toQuery(applyPatch(state.value, patch))
     await (replace ? router.replace({ query }) : router.push({ query }))
     if (import.meta.client && patch.page !== undefined) {
       document.querySelector('.window-main')?.scrollTo({ top: 0 })

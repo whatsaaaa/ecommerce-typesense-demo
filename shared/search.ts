@@ -111,6 +111,19 @@ export function parseState(query: QueryInput): SearchState {
   }
 }
 
+/**
+ * The state after a change. Anything but a page change goes back to the first page, and a sort
+ * nobody chose follows the query: typing one moves the page to best match, clearing it back to
+ * the most popular.
+ */
+export function applyPatch(state: SearchState, patch: Partial<SearchState>): SearchState {
+  const next = { ...state, page: 1, ...patch }
+  if (patch.sort === undefined && state.sort === defaultSort(state.q)) {
+    next.sort = defaultSort(next.q)
+  }
+  return parseState(toQuery(next))
+}
+
 /** The URL's query for a state, leaving out everything that is at its default. */
 export function toQuery(state: SearchState): Record<string, string | string[]> {
   const query: Record<string, string | string[]> = {}
