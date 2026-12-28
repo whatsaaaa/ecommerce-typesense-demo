@@ -1,0 +1,90 @@
+@import '@whatsaaaa/ui-vue/index.css';
+
+/*
+ * The window: on a wide screen it fills the screen and its content scrolls inside it, on a
+ * phone it grows with the content and the page scrolls.
+ */
+body {
+  min-height: 100dvh;
+  padding: var(--ws-space-20);
+}
+
+.window {
+  height: calc(100dvh - 2 * var(--ws-space-20));
+  max-width: var(--ws-size-frame);
+  margin-inline: auto;
+}
+
+.window-main {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 14rem;
+  align-items: end;
+  gap: var(--ws-space-16);
+}
+
+.toolbar-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-6);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ws-space-32);
+}
+
+.filters-open {
+  display: none;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ws-space-16);
+}
+
+.results-pending {
+  opacity: 0.6;
+}
+
+@media (width < 64rem) {
+  body {
+    padding: var(--ws-space-12);
+  }
+
+  .window {
+    height: auto;
+    min-height: calc(100dvh - 2 * var(--ws-space-12));
+  }
+
+  .window-main {
+    overflow: visible;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the filters are in a slideover */
+  .filters-wide {
+    display: none;
+  }
+
+  .filters-open {
+    display: inline-flex;
+  }
+}
+
+@media (width < 48rem) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
