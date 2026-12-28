@@ -145,8 +145,7 @@ test('a collapsed facet list keeps a chosen value below the first rows, in its p
   )
 })
 
-// Fix for "when I empty the searchbox, the count of products stays incorrect". Nuxt's minimal
-// router turns a location into a string and, if that is not a rooted path, resolves it against
+// Nuxt's minimal router turns a location into a string and, if that is not a rooted path, resolves it against
 // the current address; an empty string then gives back the old query.
 test('going back to the all-default state resolves to no query from an address that has one', () => {
   const current = 'http://localhost/?q=hedge&sort=popular'
