@@ -10,7 +10,7 @@ import {
   toggled,
   collapsedRows,
 } from '../shared/format.ts'
-import { applyPatch, maxPage, parseState, toQuery } from '../shared/search.ts'
+import { applyPatch, maxPage, parseState, toLocation, toQuery } from '../shared/search.ts'
 
 test('a link with a query, filters, a sort and a page gives that state', () => {
   const state = parseState({
@@ -143,4 +143,22 @@ test('a collapsed facet list keeps a chosen value below the first rows, in its p
     collapsedRows(rows, ['Smartphones'], 2).map((row) => row.value),
     ['Cats', 'Dogs', 'Smartphones'],
   )
+})
+
+// Nuxt's minimal router turns a location into a string and, if that is not a rooted path, resolves it against
+// the current address; an empty string then gives back the old query.
+test('going back to the all-default state resolves to no query from an address that has one', () => {
+  const current = 'http://localhost/?q=hedge&sort=popular'
+  const cleared = applyPatch(parseState({ q: 'hedge', sort: 'popular' }), { q: '' })
+  const { path, query } = toLocation('/', cleared)
+  const search = new URLSearchParams(query as Record<string, string>).toString()
+  const resolved = new URL(path + (search ? `?${search}` : ''), current)
+  assert.equal(resolved.search, '')
+  assert.equal(resolved.pathname, '/')
+})
+
+test('a state with a query keeps it in the location', () => {
+  const { path, query } = toLocation('/', parseState({ q: 'lawn' }))
+  assert.equal(path, '/')
+  assert.deepEqual(query, { q: 'lawn' })
 })

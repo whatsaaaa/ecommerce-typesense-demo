@@ -143,6 +143,14 @@ export function toQuery(state: SearchState): Record<string, string | string[]> {
   return query
 }
 
+/**
+ * The router location for a state. The path is required: Nuxt's minimal router resolves a location
+ * with no path against the current address, so an empty query would keep the old one.
+ */
+export function toLocation(path: string, state: SearchState) {
+  return { path, query: toQuery(state) }
+}
+
 /** How many products a facet value holds in the current search. */
 export interface FacetCount {
   value: string
