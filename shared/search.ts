@@ -15,7 +15,7 @@ export const perPage = 24
 
 /**
  * The last page the page lets you reach, a fixed limit of 4,800 products. A deep page can cost
- * Typesense more: at 1m, page 2,000 took 301 ms and page 200 by price 332 ms, against 246 ms for
+ * Typesense more: at 1m, page 200 by price took 539 ms, against 498 ms for
  * the first page by price. The depth effect is smaller than the machine's noise, so the limit is
  * not set by a time.
  */

@@ -39,19 +39,19 @@ Measured on a 2020 MacBook Pro with an Intel Core i5 (8 threads, 16 GB) and Dock
 | File                                                               | 50 MB | 251 MB | 502 MB |
 | Generate all three files                                           | 12 s  |        |        |
 | Import into Typesense                                              | 12 s  | 61 s   | 110 s  |
-| Browse, most popular                                               | 11 ms | 64 ms  | 180 ms |
-| Text: `wireless headphones`                                        | 4 ms  | 12 ms  | 34 ms  |
-| Typo: `laptp`                                                      | 8 ms  | 28 ms  | 68 ms  |
-| Text, grey or beige `sofa`, best rated                             | 4 ms  | 11 ms  | 19 ms  |
-| Browse, price low to high                                          | 12 ms | 94 ms  | 246 ms |
-| Browse, newest                                                     | 14 ms | 89 ms  | 250 ms |
-| Two categories, price range, 4+ stars, in stock, price low to high | 23 ms | 75 ms  | 145 ms |
-| The same, whole route round trip                                   | 63 ms | 207 ms | 407 ms |
-| Page 200, price low to high                                        | 38 ms | 162 ms | 332 ms |
+| Browse, most popular                                               | 31 ms | 168 ms | 387 ms |
+| Text: `wireless headphones`                                        | 5 ms  | 16 ms  | 33 ms  |
+| Typo: `laptp`                                                      | 8 ms  | 38 ms  | 70 ms  |
+| Text, grey or beige `sofa`, best rated                             | 5 ms  | 14 ms  | 18 ms  |
+| Browse, price low to high                                          | 34 ms | 209 ms | 498 ms |
+| Browse, newest                                                     | 26 ms | 204 ms | 551 ms |
+| Two categories, price range, 4+ stars, in stock, price low to high | 20 ms | 84 ms  | 153 ms |
+| The same, whole route round trip                                   | 72 ms | 237 ms | 416 ms |
+| Page 200, price low to high                                        | 52 ms | 240 ms | 539 ms |
 
-Seeding all three sizes took 3 min 20 s. Typesense used 1.24 GiB of memory with all three loaded, and its Docker volume holds 2.5 GB. The numbers change from run to run with the machine's load: an earlier run on the same machine measured 87 ms for the 1m browse and 117 ms for browse by price.
+Seeding all three sizes took 3 min 20 s. Typesense used 1.24 GiB of memory with all three loaded, and its Docker volume holds 2.5 GB. The numbers change from run to run with the machine's load: an earlier run on the same machine, with price counted by Typesense's default strategy, measured 87 ms for the 1m browse; that strategy returned one price range with a third of its count, so the page counts prices exhaustively.
 
-Searches that sort or count every product, such as browsing everything, cost the most at 1m. A search that names words stays under 100 ms.
+Searches that sort or count every product, such as browsing everything, cost the most at 1m, where the exact price counts alone take about 360 ms. A search that names words stays under 100 ms.
 
 ## Run it locally
 
