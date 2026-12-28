@@ -1,0 +1,56 @@
+{
+  "name": "ecommerce-typesense-demo",
+  "private": true,
+  "description": "A one-page Nuxt demo that searches, sorts and filters up to 1 million generated products in Typesense",
+  "license": "MIT",
+  "author": "Whatsaaaa",
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "generate:products": "node scripts/generate-products.ts",
+    "seed": "node --env-file-if-exists=.env scripts/seed.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "type-check": "nuxt typecheck",
+    "lint": "run-s \"lint:*\"",
+    "lint:oxlint": "oxlint . --fix",
+    "lint:eslint": "eslint . --fix --cache",
+    "lint:css": "stylelint \"**/*.{css,vue}\" --fix --allow-empty-input",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.169",
+    "@nuxt/ui": "4.13.3",
+    "@whatsaaaa/design-system": "1.11.0",
+    "@whatsaaaa/ui-vue": "1.1.0",
+    "nuxt": "4.7.1",
+    "tailwindcss": "^4.3.5",
+    "typesense": "3.3.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@whatsaaaa/eslint-config": "^1.0.0",
+    "@whatsaaaa/format-config": "^1.0.0",
+    "@whatsaaaa/oxlint-config": "^1.0.0",
+    "eslint": "^10.17.0",
+    "jiti": "^2.7.0",
+    "npm-run-all2": "^9.1.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-value-no-unknown-custom-properties": "^7.0.0",
+    "typescript": "~6.0.3",
+    "vue-tsc": "^3.4.5"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "packageManager": "pnpm@12.21.0"
+}
