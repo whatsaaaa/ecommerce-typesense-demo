@@ -29,6 +29,13 @@ test('browsing with no query lists every product by popularity, with every facet
   )
 })
 
+test('every search counts its facets exhaustively, or Typesense returns one price range with a third of its count', () => {
+  const state = parseState({ category: 'Cats', brand: 'Kosbra', price: 'under-5k' })
+  const searches = buildSearches(state)
+  assert.equal(searches.length, 4)
+  for (const search of searches) assert.equal(search.facet_strategy, 'exhaustive')
+})
+
 test('every filter goes into the filter, a chosen value quoted', () => {
   const state = parseState({
     category: 'Smart home',

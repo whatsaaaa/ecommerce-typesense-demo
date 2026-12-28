@@ -107,6 +107,9 @@ export function buildSearches(
     query_by_weights: queryByWeights,
     // Covers all 30 categories; a longer list, such as the brands, shows its biggest 30
     max_facet_values: 30,
+    // The default strategy samples a facet and, with price ranges, drops all but one range
+    // with counts far too low; exhaustive counts every product.
+    facet_strategy: 'exhaustive',
   }
   const chosen = multiFacets.filter((facet) => state[facet].length > 0)
   return [
