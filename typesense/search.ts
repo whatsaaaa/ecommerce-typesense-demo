@@ -109,7 +109,7 @@ export function buildSearches(
     max_facet_values: 30,
     // The default strategy samples a facet and, with price ranges, drops all but one range
     // with counts far too low; exhaustive counts every product.
-    facet_strategy: 'exhaustive',
+    facet_strategy: 'exhaustive' as const,
   }
   const chosen = multiFacets.filter((facet) => state[facet].length > 0)
   return [
