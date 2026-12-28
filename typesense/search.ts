@@ -36,7 +36,7 @@ const queryByWeights = '4,3,2,1'
 
 /** What a card shows; the description is long and stays in Typesense. */
 const includeFields =
-  'id,name,brand,department,category,color,price,old_price,rating,review_count,seller,seller_city,in_stock,free_delivery'
+  'id,name,brand,category,price,old_price,rating,review_count,seller,seller_city,in_stock,free_delivery'
 
 const sortBy: Record<SortId, string> = {
   relevance: '_text_match:desc,popularity:desc',
@@ -105,7 +105,8 @@ export function buildSearches(
     q: state.q || '*',
     query_by: queryBy,
     query_by_weights: queryByWeights,
-    max_facet_values: 20,
+    // Covers all 30 categories; a longer list, such as the brands, shows its biggest 30
+    max_facet_values: 30,
   }
   const chosen = multiFacets.filter((facet) => state[facet].length > 0)
   return [
@@ -164,8 +165,8 @@ function counts(responses: SearchResponse[], facet: MultiFacet): FacetCount[] {
 
 /**
  * The page's result from the multi search's answers, in the order of buildSearches. `total` is
- * the products in the collection: with a filter Typesense's own `out_of` counts only the products
- * the filter leaves, so it cannot say "of 1,000,000".
+ * the products the size holds, as pnpm seed loads them: with a filter Typesense's own `out_of`
+ * counts only the products the filter leaves, so it cannot say "of 1,000,000".
  */
 export function summarize(responses: SearchResponse[], total: number): ProductsResult {
   for (const response of responses) {

@@ -5,6 +5,8 @@ import { priceRanges, ratingSteps, type ProductsResult, type SearchState } from 
 const props = defineProps<{
   state: SearchState
   facets: ProductsResult['facet_counts'] | undefined
+  /** Whether the panel has its own heading: the slideover has a title, so it has none. */
+  heading?: boolean
 }>()
 const emit = defineEmits<{ change: [patch: Partial<SearchState>] }>()
 
@@ -35,13 +37,14 @@ function clear() {
 
 <template>
   <form class="flex flex-col gap-6" aria-label="Filters" @submit.prevent>
-    <div class="flex items-center justify-between">
-      <h2 class="ws-prompt">Filters</h2>
+    <div v-if="heading !== false || filters" class="flex items-center justify-between">
+      <h2 v-if="heading !== false" class="ws-prompt">Filters</h2>
       <UButton
         v-if="filters"
         color="neutral"
         variant="link"
         size="sm"
+        class="ml-auto"
         :label="`Clear ${filters}`"
         @click="clear"
       />

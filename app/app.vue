@@ -171,14 +171,14 @@ const announcement = computed(() => {
       <AppStatusLine />
     </div>
 
-    <USlideover
-      v-model:open="filtersOpen"
-      side="left"
-      title="Filters"
-      description="Narrow the products"
-    >
+    <USlideover v-model:open="filtersOpen" side="left" title="Filters">
       <template #body>
-        <FilterPanel :state="state" :facets="result?.facet_counts" @change="update" />
+        <FilterPanel
+          :state="state"
+          :facets="result?.facet_counts"
+          :heading="false"
+          @change="update"
+        />
       </template>
     </USlideover>
   </UApp>

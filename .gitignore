@@ -25,3 +25,4 @@ coverage
 .nitro
 .cache
 data/*.jsonl
+data/*.jsonl.part

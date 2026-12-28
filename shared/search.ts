@@ -14,9 +14,10 @@ export const productCounts: Record<Size, number> = {
 export const perPage = 24
 
 /**
- * The last page the page lets you reach. A deep page costs Typesense more: at 1m, page 2,000 took
- * 301 ms, while pages up to 200 stay near the time of the first. The demo stops at page 200 of
- * 24, which is 4,800 products.
+ * The last page the page lets you reach, a fixed limit of 4,800 products. A deep page can cost
+ * Typesense more: at 1m, page 2,000 took 301 ms and page 200 by price 332 ms, against 246 ms for
+ * the first page by price. The depth effect is smaller than the machine's noise, so the limit is
+ * not set by a time.
  */
 export const maxPage = 200
 

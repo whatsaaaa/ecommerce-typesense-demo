@@ -1,4 +1,4 @@
-import { createWriteStream, mkdirSync } from 'node:fs'
+import { createWriteStream, mkdirSync, renameSync } from 'node:fs'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { colors, departments, materials } from '../shared/catalog.ts'
@@ -122,7 +122,9 @@ export async function writeFiles(names: Size[]): Promise<void> {
   mkdirSync(dataDirectory, { recursive: true })
   const targets = names.map((name) => ({
     limit: productCounts[name],
-    stream: createWriteStream(fileFor(name)),
+    // Written under a temporary name: an interrupted run leaves no short file that looks complete
+    stream: createWriteStream(`${fileFor(name)}.part`),
+    name,
   }))
   const largest = Math.max(...targets.map((target) => target.limit))
   let written = 0
@@ -133,9 +135,10 @@ export async function writeFiles(names: Size[]): Promise<void> {
       if (written <= limit && !stream.write(line)) await once(stream, 'drain')
     }
   }
-  for (const { stream } of targets) {
+  for (const { stream, name } of targets) {
     stream.end()
     await once(stream, 'finish')
+    renameSync(`${fileFor(name)}.part`, fileFor(name))
   }
 }
 
