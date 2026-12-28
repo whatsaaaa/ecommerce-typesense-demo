@@ -1,6 +1,7 @@
 import {
   applyPatch,
   parseState,
+  toLocation,
   toQuery,
   type ProductsResult,
   type SearchState,
@@ -33,8 +34,8 @@ export async function useProductSearch() {
 
   /** Changes the state. Typing replaces the history entry, so Back does not step through every letter. */
   async function update(patch: Partial<SearchState>, { replace = false } = {}) {
-    const query = toQuery(applyPatch(state.value, patch))
-    await (replace ? router.replace({ query }) : router.push({ query }))
+    const location = toLocation(route.path, applyPatch(state.value, patch))
+    await (replace ? router.replace(location) : router.push(location))
     if (import.meta.client && patch.page !== undefined) {
       document.querySelector('.window-main')?.scrollTo({ top: 0 })
     }
