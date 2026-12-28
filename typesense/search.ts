@@ -3,6 +3,7 @@ import type { MultiSearchRequestsSchema } from 'typesense/lib/Typesense/MultiSea
 import type { ProductHit } from '../shared/product.ts'
 import {
   perPage,
+  productCounts,
   priceRanges,
   type FacetCount,
   type ProductsResult,
@@ -161,8 +162,12 @@ function counts(responses: SearchResponse[], facet: MultiFacet): FacetCount[] {
   return []
 }
 
-/** The page's result from the multi search's answers, in the order of buildSearches. */
-export function summarize(responses: SearchResponse[]): ProductsResult {
+/**
+ * The page's result from the multi search's answers, in the order of buildSearches. `total` is
+ * the products in the collection: with a filter Typesense's own `out_of` counts only the products
+ * the filter leaves, so it cannot say "of 1,000,000".
+ */
+export function summarize(responses: SearchResponse[], total: number): ProductsResult {
   for (const response of responses) {
     if (response.error) throw new SearchError(response.error, response.code ?? 500)
   }
@@ -171,7 +176,7 @@ export function summarize(responses: SearchResponse[]): ProductsResult {
   return {
     hits: (main.hits ?? []).map((hit) => hit.document),
     found: main.found ?? 0,
-    out_of: main.out_of ?? 0,
+    out_of: total,
     search_time_ms: main.search_time_ms ?? 0,
     facet_counts: {
       category: counts(responses, 'category'),
@@ -186,5 +191,5 @@ export async function searchProducts(client: Client, state: SearchState): Promis
   const { results } = await client.multiSearch.perform<ProductHit[]>({
     searches: buildSearches(state),
   })
-  return summarize(results as SearchResponse[])
+  return summarize(results as SearchResponse[], productCounts[state.size])
 }

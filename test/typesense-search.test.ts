@@ -92,20 +92,24 @@ const hit = {
 }
 
 test('the answer takes the hits and times from the main search, the counts from whichever search made them', () => {
-  const result = summarize([
-    {
-      hits: [{ document: hit }],
-      found: 4545,
-      out_of: 1_000_000,
-      search_time_ms: 38,
-      facet_counts: [{ field_name: 'brand', counts: [{ value: 'Vori', count: 120 }] }],
-    },
-    {
-      found: 90000,
-      search_time_ms: 9,
-      facet_counts: [{ field_name: 'color', counts: [{ value: 'grey', count: 7 }] }],
-    },
-  ])
+  const result = summarize(
+    [
+      {
+        hits: [{ document: hit }],
+        found: 4545,
+        // With a filter Typesense counts only what the filter leaves
+        out_of: 183_882,
+        search_time_ms: 38,
+        facet_counts: [{ field_name: 'brand', counts: [{ value: 'Vori', count: 120 }] }],
+      },
+      {
+        found: 90000,
+        search_time_ms: 9,
+        facet_counts: [{ field_name: 'color', counts: [{ value: 'grey', count: 7 }] }],
+      },
+    ],
+    1_000_000,
+  )
   assert.deepEqual(result.hits, [hit])
   assert.equal(result.found, 4545)
   assert.equal(result.out_of, 1_000_000)
@@ -117,7 +121,7 @@ test('the answer takes the hits and times from the main search, the counts from 
 
 test('a collection that is not seeded is an error with Typesense status', () => {
   assert.throws(
-    () => summarize([{ error: 'Not found: `products_500k`', code: 404 }]),
+    () => summarize([{ error: 'Not found: `products_500k`', code: 404 }], 500_000),
     (error) => error instanceof SearchError && error.code === 404,
   )
 })
