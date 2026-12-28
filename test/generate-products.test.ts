@@ -16,7 +16,7 @@ test('a smaller count is the start of a larger one', () => {
   assert.deepEqual(small, large.slice(0, 300))
 })
 
-test('product 1 is the product the README shows', () => {
+test('product 1 never changes, so a size added later matches the others', () => {
   const [first] = generateProducts(1)
   assert.equal(first?.name, 'Veldor One26 eco air fryer, beige')
   assert.equal(first?.category, 'Small appliances')
