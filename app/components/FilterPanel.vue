@@ -88,8 +88,8 @@ function clear() {
     />
 
     <fieldset>
-      <legend class="font-mono text-overline text-text-secondary uppercase">Rating</legend>
-      <div class="ws-segmented mt-2" role="group" aria-label="Lowest rating">
+      <legend class="font-mono text-overline text-text-secondary uppercase">Rating, stars</legend>
+      <div class="ws-segmented mt-2" role="group" aria-label="Lowest rating in stars">
         <button
           type="button"
           :aria-pressed="state.rating === undefined"
@@ -104,7 +104,7 @@ function clear() {
           :aria-pressed="state.rating === step"
           @click="emit('change', { rating: step })"
         >
-          {{ step }}+ stars
+          {{ step }}+
         </button>
       </div>
     </fieldset>
