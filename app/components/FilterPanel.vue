@@ -2,12 +2,15 @@
 import { activeFilterCount } from '#shared/format'
 import { priceRanges, ratingSteps, type ProductsResult, type SearchState } from '#shared/search'
 
-const props = defineProps<{
-  state: SearchState
-  facets: ProductsResult['facet_counts'] | undefined
-  /** Whether the panel has its own heading: the slideover has a title, so it has none. */
-  heading?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    state: SearchState
+    facets: ProductsResult['facet_counts'] | undefined
+    /** Whether the panel has its own heading: the slideover has a title, so it has none. */
+    heading?: boolean
+  }>(),
+  { heading: true },
+)
 const emit = defineEmits<{ change: [patch: Partial<SearchState>] }>()
 
 const priceLabels = Object.fromEntries(priceRanges.map((range) => [range.id, range.label]))
@@ -37,8 +40,8 @@ function clear() {
 
 <template>
   <form class="flex flex-col gap-6" aria-label="Filters" @submit.prevent>
-    <div v-if="heading !== false || filters" class="flex items-center justify-between">
-      <h2 v-if="heading !== false" class="ws-prompt">Filters</h2>
+    <div v-if="heading || filters" class="flex items-center justify-between">
+      <h2 v-if="heading" class="ws-prompt">Filters</h2>
       <UButton
         v-if="filters"
         color="neutral"
