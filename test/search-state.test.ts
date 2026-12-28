@@ -8,6 +8,7 @@ import {
   pageCount,
   resultLine,
   toggled,
+  collapsedRows,
 } from '../shared/format.ts'
 import { applyPatch, maxPage, parseState, toQuery } from '../shared/search.ts'
 
@@ -134,4 +135,12 @@ test('a change other than the page goes back to the first page', () => {
   const third = parseState({ q: 'sofa', page: '3' })
   assert.equal(applyPatch(third, { in_stock: true }).page, 1)
   assert.equal(applyPatch(third, { page: 4 }).page, 4)
+})
+
+test('a collapsed facet list keeps a chosen value below the first rows, in its place', () => {
+  const rows = ['Cats', 'Dogs', 'Haircare', 'Smartphones', 'Laptops'].map((value) => ({ value }))
+  assert.deepEqual(
+    collapsedRows(rows, ['Smartphones'], 2).map((row) => row.value),
+    ['Cats', 'Dogs', 'Smartphones'],
+  )
 })

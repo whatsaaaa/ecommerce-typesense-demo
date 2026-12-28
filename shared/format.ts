@@ -32,6 +32,15 @@ export function toggled<T>(list: readonly T[], value: T): T[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
 }
 
+/** A collapsed facet list: the first `shown` rows, and every chosen row below them, in order. */
+export function collapsedRows<T extends { value: string }>(
+  rows: readonly T[],
+  chosen: readonly string[],
+  shown: number,
+): T[] {
+  return rows.filter((row, index) => index < shown || chosen.includes(row.value))
+}
+
 /** How many filters are on: every chosen value, rating and switch counts one. */
 export function activeFilterCount(state: SearchState): number {
   return (

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatNumber, toggled } from '#shared/format'
+import { collapsedRows, formatNumber, toggled } from '#shared/format'
 
 const props = defineProps<{
   title: string
@@ -26,7 +26,10 @@ const rows = computed(() => {
   }
   return rows
 })
-const visible = computed(() => (expanded.value ? rows.value : rows.value.slice(0, shown)))
+// Collapsed, the list still shows every chosen row, so a shared link shows its own filters
+const visible = computed(() =>
+  expanded.value ? rows.value : collapsedRows(rows.value, props.chosen, shown),
+)
 </script>
 
 <template>
@@ -45,12 +48,12 @@ const visible = computed(() => (expanded.value ? rows.value : rows.value.slice(0
       </li>
     </ul>
     <UButton
-      v-if="rows.length > shown"
+      v-if="rows.length > visible.length || expanded"
       class="mt-2"
       color="neutral"
       variant="link"
       size="sm"
-      :label="expanded ? 'Show fewer' : `Show ${rows.length - shown} more`"
+      :label="expanded ? 'Show fewer' : `Show ${rows.length - visible.length} more`"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     />
